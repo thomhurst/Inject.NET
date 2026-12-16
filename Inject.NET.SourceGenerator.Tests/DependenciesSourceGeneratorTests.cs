@@ -8,7 +8,7 @@ public class DependenciesSourceGeneratorTests : TestsBase<DependenciesSourceGene
     public Task SingletonImplementationOnly() => RunTest(Path.Combine(Sourcy.Git.RootDirectory.FullName,
             "Inject.NET.SourceGenerator.Sample",
             "ServiceProviders",
-            $"{TestContext.Current!.TestDetails.TestName}.cs"),
+            $"{TestContext.Current!.Metadata.TestDetails.TestName}.cs"),
         new RunTestOptions
         {
             AdditionalFiles =
@@ -29,7 +29,7 @@ public class DependenciesSourceGeneratorTests : TestsBase<DependenciesSourceGene
     public Task SingletonServiceImplementation() => RunTest(Path.Combine(Sourcy.Git.RootDirectory.FullName,
             "Inject.NET.SourceGenerator.Sample",
             "ServiceProviders",
-            $"{TestContext.Current!.TestDetails.TestName}.cs"),
+            $"{TestContext.Current!.Metadata.TestDetails.TestName}.cs"),
         new RunTestOptions
         {
             AdditionalFiles =
@@ -50,7 +50,7 @@ public class DependenciesSourceGeneratorTests : TestsBase<DependenciesSourceGene
     public Task ScopedImplementationOnly() => RunTest(Path.Combine(Sourcy.Git.RootDirectory.FullName,
             "Inject.NET.SourceGenerator.Sample",
             "ServiceProviders",
-            $"{TestContext.Current!.TestDetails.TestName}.cs"),
+            $"{TestContext.Current!.Metadata.TestDetails.TestName}.cs"),
         new RunTestOptions
         {
             AdditionalFiles =
@@ -71,7 +71,7 @@ public class DependenciesSourceGeneratorTests : TestsBase<DependenciesSourceGene
     public Task ScopedServiceImplementation() => RunTest(Path.Combine(Sourcy.Git.RootDirectory.FullName,
             "Inject.NET.SourceGenerator.Sample",
             "ServiceProviders",
-            $"{TestContext.Current!.TestDetails.TestName}.cs"),
+            $"{TestContext.Current!.Metadata.TestDetails.TestName}.cs"),
         new RunTestOptions
         {
             AdditionalFiles =
@@ -92,7 +92,7 @@ public class DependenciesSourceGeneratorTests : TestsBase<DependenciesSourceGene
     public Task TransientImplementationOnly() => RunTest(Path.Combine(Sourcy.Git.RootDirectory.FullName,
             "Inject.NET.SourceGenerator.Sample",
             "ServiceProviders",
-            $"{TestContext.Current!.TestDetails.TestName}.cs"),
+            $"{TestContext.Current!.Metadata.TestDetails.TestName}.cs"),
         new RunTestOptions
         {
             AdditionalFiles =
@@ -113,7 +113,7 @@ public class DependenciesSourceGeneratorTests : TestsBase<DependenciesSourceGene
     public Task TransientServiceImplementation() => RunTest(Path.Combine(Sourcy.Git.RootDirectory.FullName,
             "Inject.NET.SourceGenerator.Sample",
             "ServiceProviders",
-            $"{TestContext.Current!.TestDetails.TestName}.cs"),
+            $"{TestContext.Current!.Metadata.TestDetails.TestName}.cs"),
         new RunTestOptions
         {
             AdditionalFiles =
@@ -134,7 +134,7 @@ public class DependenciesSourceGeneratorTests : TestsBase<DependenciesSourceGene
     public Task SingletonGeneric() => RunTest(Path.Combine(Sourcy.Git.RootDirectory.FullName,
             "Inject.NET.SourceGenerator.Sample",
             "ServiceProviders",
-            $"{TestContext.Current!.TestDetails.TestName}.cs"),
+            $"{TestContext.Current!.Metadata.TestDetails.TestName}.cs"),
         new RunTestOptions
         {
             AdditionalFiles =
@@ -159,7 +159,7 @@ public class DependenciesSourceGeneratorTests : TestsBase<DependenciesSourceGene
     public Task SingletonGeneric2() => RunTest(Path.Combine(Sourcy.Git.RootDirectory.FullName,
             "Inject.NET.SourceGenerator.Sample",
             "ServiceProviders",
-            $"{TestContext.Current!.TestDetails.TestName}.cs"),
+            $"{TestContext.Current!.Metadata.TestDetails.TestName}.cs"),
         new RunTestOptions
         {
             AdditionalFiles =

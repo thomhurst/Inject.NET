@@ -317,7 +317,7 @@ public partial class ConcurrencyTests
 
         var instanceIds = new ConcurrentBag<string>();
         
-        Parallel.For(0, 1000, new ParallelOptions { MaxDegreeOfParallelism = Environment.ProcessorCount }, async i =>
+        await Parallel.ForEachAsync(Enumerable.Range(0, 1000), new ParallelOptions { MaxDegreeOfParallelism = Environment.ProcessorCount }, async (_, _) =>
         {
             await using var scope = serviceProvider.CreateScope();
             var service = scope.GetRequiredService<SingletonService>();

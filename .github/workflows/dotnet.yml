@@ -16,6 +16,9 @@ jobs:
   modularpipeline:
     environment: ${{ github.ref == 'refs/heads/main' && 'Production' || 'Pull Requests' }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write # TUnit publishes its HTML report to the pull request
 
     steps:
       - uses: actions/checkout@v4
@@ -32,6 +35,7 @@ jobs:
         run: dotnet run -c Release
         working-directory: "Inject.NET.Pipeline"
         env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DOTNET_ENVIRONMENT: ${{ github.ref == 'refs/heads/main' && 'Production' || 'Development' }}
           NuGet__ApiKey: ${{ github.ref == 'refs/heads/main' && secrets.NUGET__APIKEY || null }}
           PULL_REQUEST_BRANCH: ${{ github.event.pull_request.head.ref }}
